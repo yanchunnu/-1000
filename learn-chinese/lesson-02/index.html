@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제2과 우주홍황 | 천자문으로 배우는 중국어</title>
+<style>
+:root{color-scheme:light;font:100% system-ui,sans-serif;background:#f7f4ea;color:#263c33}
+*{box-sizing:border-box}body{max-width:44rem;margin:auto;padding:2.5rem 1.1rem}
+header{border-bottom:1px solid #d3d8cb;margin-bottom:1.5rem;padding-bottom:1.15rem}
+h1{font-size:clamp(2rem,9vw,4rem);letter-spacing:.05em;margin:.25rem 0}
+h2{font-size:1.25rem}p{line-height:1.5}a{color:#83503c}
+.controls{display:flex;flex-wrap:wrap;gap:1rem;margin-block:1rem;align-items:center}
+label{display:flex;align-items:center;gap:.4rem}
+select,button{font:inherit;padding:.45rem;border:1px solid #768679;border-radius:.3rem;background:#fff;color:inherit}
+section{background:#fffdf7;padding:.8rem 1.1rem 1.15rem;margin:1rem 0;border:1px solid #d3d8cb;border-radius:.65rem;scroll-margin-top:1rem}
+section:target{border:2px solid #83503c}
+.track{border-top:1px solid #e3e5db;margin:.8rem 0 0;padding-top:.55rem}
+.track p{margin:.2rem 0 .45rem;font-size:.95rem}audio{width:100%;display:block}
+</style>
+<header>
+<p>천자문으로 배우는 중국어 · 제2과</p>
+<h1 lang="zh">宇宙洪荒</h1>
+<p>Yǔ zhòu hóng huāng · 우주는 처음에 넓고 아득했다.</p>
+<a href="lesson-02.pdf">인쇄용 PDF 열기</a> · <a href="../">제1과 듣기</a>
+</header>
+<main>
+<div class="controls">
+<label>재생 속도 <select id="speed"><option value="0.5">0.5배</option><option value="0.75">0.75배</option><option value="1" selected>1배</option><option value="1.25">1.25배</option><option value="1.5">1.5배</option></select></label>
+<label><input type="checkbox" id="repeat"> 한 트랙 반복</label>
+</div>
+<div id="tracks"></div>
+</main>
+<template id="track"><div class="track"><p><b></b> · <a download>MP3 받기</a></p><audio controls preload="none"></audio></div></template>
+<script>
+const library = [
+  ['classic','천자문 낭독',['zh','ko']],
+  ['vocab','확장 어휘',['zh','ko']],
+  ['alternating','어휘 교차 읽기',['mix']],
+  ['examples','실생활 예문',['zh','ko']],
+  ['dialogue','과학관 회화',['zh','ko']],
+  ['practice','듣고 따라 말하기',['zh']]
+];
+const names = {zh:'표준 중국어',ko:'한국어',mix:'중국어 → 한국어'};
+const list = document.querySelector('#tracks');
+const template = document.querySelector('#track');
+const speed = document.querySelector('#speed');
+const repeat = document.querySelector('#repeat');
+for (const [key, title, variants] of library) {
+  const section = document.createElement('section');
+  const heading = document.createElement('h2');
+  heading.textContent = title;
+  section.id = key;
+  section.append(heading);
+  for (const variant of variants) {
+    const row = template.content.cloneNode(true);
+    const name = names[variant];
+    const file = 'audio/' + key + '-' + variant + '.mp3';
+    const audio = row.querySelector('audio');
+    row.querySelector('b').textContent = name;
+    row.querySelector('a').href = file;
+    audio.src = file;
+    audio.setAttribute('aria-label', title + ' · ' + name);
+    section.append(row);
+  }
+  list.append(section);
+}
+const players = [...document.querySelectorAll('audio')];
+function applySettings(audio) {
+  audio.defaultPlaybackRate = Number(speed.value);
+  audio.playbackRate = Number(speed.value);
+  audio.loop = repeat.checked;
+}
+for (const player of players) {
+  player.addEventListener('loadedmetadata', () => applySettings(player));
+  player.addEventListener('play', () => {
+    for (const other of players) if (other !== player) other.pause();
+    applySettings(player);
+  });
+}
+for (const input of [speed, repeat]) input.addEventListener('change', () => players.forEach(applySettings));
+const target = library.find(([key]) => '#' + key === location.hash);
+if (target) requestAnimationFrame(() => document.getElementById(target[0]).scrollIntoView());
+</script>
+</html>
+
+
