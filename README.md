@@ -1,5 +1,7 @@
 # 그림과 소리로 배우는 천자문 250구
 
+- 중국어권 학습자를 위한 한국어 교재: [과정 안내](korean-course/README.md) · [제1과 天地玄黃 PDF](korean-course/01/lesson.pdf) · [듣기](https://yanchunnu.github.io/-1000/korean-course/01/)
+
 - 학습 페이지: https://yanchunnu.github.io/-1000/
 - 이어 배우기 시작: https://yanchunnu.github.io/-1000/?lesson=2
 - 제1~250구 전체 교재: [63쪽 PDF](cheonjamun-001-250.pdf)
